@@ -1,0 +1,21 @@
+Taruh foto produk di folder ini.
+
+Nama file = slug produk (huruf kecil, spasi jadi tanda hubung) + ekstensi.
+Format yang dikenali: .webp  .jpg  .jpeg  .png
+Disarankan rasio 4:3 atau 16:9, lebar minimal 800 px.
+
+Contoh:
+  tensimeter-digital.jpg
+  termometer-inframerah.jpg
+  pulse-oximeter.jpg
+  glukometer.jpg
+  stetoskop.jpg
+  nebulizer.jpg
+  konsentrator-oksigen.jpg
+  kursi-roda.jpg
+  tempat-tidur-pasien.jpg
+  walker-tongkat-bantu.jpg
+  masker-medis.jpg
+  sarung-tangan-pemeriksaan.jpg
+
+Produk yang belum punya foto otomatis menampilkan ikon.

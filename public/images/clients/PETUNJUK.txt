@@ -1,0 +1,7 @@
+Taruh logo klien di folder ini (format .png / .jpg / .webp / .svg).
+Lalu daftarkan di config/company.php pada bagian 'clients', contoh:
+
+    ['name' => 'Klinik Contoh Sehat', 'logo' => 'klinik-contoh-sehat.png'],
+
+Saran: logo berlatar transparan (PNG/SVG), lebar minimal 300 px.
+Pastikan Anda sudah mendapat izin klien untuk menampilkan nama/logonya.
