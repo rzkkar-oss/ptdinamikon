@@ -1,8 +1,3 @@
-{{--
-    Bagian kepercayaan: Legalitas + Daftar klien.
-    Data dari config/company.php ('legal' dan 'clients').
-    Setiap bagian otomatis tersembunyi bila datanya masih kosong.
---}}
 @php
     $legalItems = collect(config('company.legal', []))
         ->filter(fn ($row) => filled($row['number'] ?? null))
@@ -52,18 +47,34 @@
             <span class="eyebrow">Klien Kami</span>
             <h2 class="section-title">Dipercaya oleh</h2>
         </div>
-        <div class="row g-3 justify-content-center">
-            @foreach ($clients as $client)
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="client-tile" title="{{ $client['name'] }}">
-                        @if ($client['logo_url'])
-                            <img src="{{ $client['logo_url'] }}" alt="{{ $client['name'] }}" loading="lazy">
-                        @else
-                            {{ $client['name'] }}
-                        @endif
+                <div class="marquee">
+            <div class="marquee-track">
+                {{-- Salinan 1 --}}
+                @foreach ($clients as $client)
+                    <div class="marquee-item">
+                        <div class="client-tile" title="{{ $client['name'] }}">
+                            @if ($client['logo_url'])
+                                <img src="{{ $client['logo_url'] }}" alt="{{ $client['name'] }}" loading="lazy">
+                            @else
+                                {{ $client['name'] }}
+                            @endif
+                        </div>
                     </div>
-                </div>
-            @endforeach
+                @endforeach
+
+                {{-- Salinan 2 (kembar, agar putaran tidak terputus) --}}
+                @foreach ($clients as $client)
+                    <div class="marquee-item" aria-hidden="true">
+                        <div class="client-tile">
+                            @if ($client['logo_url'])
+                                <img src="{{ $client['logo_url'] }}" alt="" loading="lazy">
+                            @else
+                                {{ $client['name'] }}
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
+            </div>
         </div>
     </div>
 </section>
