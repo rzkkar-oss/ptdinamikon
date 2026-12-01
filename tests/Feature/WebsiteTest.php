@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\ContactMessage;
 use App\Models\Product;
 use Database\Seeders\ProductSeeder;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -16,6 +17,7 @@ class WebsiteTest extends TestCase
     {
         parent::setUp();
 
+        $this->withoutMiddleware(PreventRequestForgery::class);
         $this->seed(ProductSeeder::class);
     }
 
@@ -71,8 +73,12 @@ class WebsiteTest extends TestCase
 
     public function test_gambar_produk_dipakai_jika_file_ada_dan_ikon_jika_tidak(): void
     {
-        $product = Product::where('slug', 'nebulizer')->firstOrFail();
-        $file    = public_path('images/products/nebulizer.png');
+        $product = Product::create([
+            'name' => 'Temporary Nebulizer', 'slug' => 'temporary-nebulizer', 'category' => 'terapi-pernapasan',
+            'summary' => 'Temporary test product.', 'description' => 'Temporary test product description.',
+            'features' => [], 'icon' => 'bi-wind', 'is_featured' => false,
+        ]);
+        $file = public_path('images/products/temporary-nebulizer.png');
 
         $this->assertNull($product->image_url);
 
@@ -80,8 +86,8 @@ class WebsiteTest extends TestCase
         file_put_contents($file, base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='));
 
         try {
-            $this->assertStringEndsWith('images/products/nebulizer.png', $product->fresh()->image_url);
-            $this->get('/produk?kategori=terapi-pernapasan')->assertOk()->assertSee('images/products/nebulizer.png', false);
+            $this->assertStringEndsWith('images/products/temporary-nebulizer.png', $product->fresh()->image_url);
+            $this->get('/produk?kategori=terapi-pernapasan')->assertOk()->assertSee('images/products/temporary-nebulizer.png', false);
         } finally {
             @unlink($file);
         }
@@ -110,6 +116,7 @@ class WebsiteTest extends TestCase
 
     public function test_legalitas_dan_klien_tersembunyi_saat_kosong(): void
     {
+        config(['company.clients' => [], 'company.legal' => []]);
         $this->get('/')->assertOk()->assertDontSee('Dipercaya oleh')->assertDontSee('Perusahaan resmi dan terdaftar');
     }
 

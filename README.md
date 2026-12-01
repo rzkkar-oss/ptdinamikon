@@ -343,3 +343,12 @@ git push
 ## Lisensi
 
 Berbasis kerangka kerja [Laravel](https://laravel.com) (lisensi MIT).
+
+
+## Backend Administrator dan tugas sebelum UAS
+
+Backend kini menyediakan login/logout manual berbasis session Laravel, dashboard, CRUD berita, profil perusahaan, produk, dan galeri, validasi Laravel, unggah gambar, serta laporan PDF produk. Tidak menggunakan Laravel Breeze, UI, Jetstream, Fortify, atau paket autentikasi lain. Login admin berada di `/admin/login`; halaman admin memakai middleware `auth`.
+
+Panduan tahap implementasi, setup lokal, impor SQL, demo video, dan hosting Wasmer: [docs/PANDUAN_IMPLEMENTASI_HOSTING.md](docs/PANDUAN_IMPLEMENTASI_HOSTING.md). Schema SQL: [docs/ptdinamikon.sql](docs/ptdinamikon.sql). Isi sendiri `ADMIN_EMAIL` dan `ADMIN_PASSWORD` pada `.env`; tidak ada password bawaan. Perbarui Composer lock satu kali dengan `composer update barryvdh/laravel-dompdf -W` sebelum `composer install`.
+
+Untuk lokal: `php artisan migrate --seed`, `php artisan storage:link`, `npm install && npm run build`, kemudian `php artisan serve`. Pada Wasmer, gunakan database MySQL eksternal dan object storage untuk gambar permanen; SQLite dan filesystem lokal runtime bukan penyimpanan produksi yang persisten.

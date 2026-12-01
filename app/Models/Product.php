@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
 {
@@ -44,6 +45,7 @@ class Product extends Model
         'features',
         'icon',
         'is_featured',
+        'image_path',
     ];
 
     protected function casts(): array
@@ -68,11 +70,16 @@ class Product extends Model
      */
     public function getImageUrlAttribute(): ?string
     {
-        foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
-            $path = "images/products/{$this->slug}.{$ext}";
+        if ($this->image_path) {
+            return Storage::disk(config('filesystems.upload_disk', 'public'))->url($this->image_path);
+        }
 
-            if (file_exists(public_path($path))) {
-                return asset($path);
+        foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
+            foreach ([$this->slug, ucfirst($this->slug)] as $slug) {
+                $path = "images/products/{$slug}.{$ext}";
+                if (file_exists(public_path($path))) {
+                    return asset($path);
+                }
             }
         }
 
