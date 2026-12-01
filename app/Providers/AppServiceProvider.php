@@ -27,11 +27,17 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
 
         View::composer('*', function (): void {
-            if (! Schema::hasTable('company_profiles')) {
+            try {
+                if (! Schema::hasTable('company_profiles')) {
+                    return;
+                }
+
+                $profile = CompanyProfile::first();
+            } catch (\Throwable) {
+                // Jangan biarkan masalah database merusak halaman, termasuk halaman error.
                 return;
             }
 
-            $profile = CompanyProfile::first();
             if (! $profile) {
                 return;
             }
