@@ -6,7 +6,7 @@ return [
     'tagline'    => 'Mitra pengadaan alat kesehatan untuk fasilitas kesehatan Anda',
 
     // ---------- Kontak ----------
-    'address' => 'Jl. Anggrek No.A6 / 24, Pamulang Timur, Pamulang, Kota Tangerang Selatan, Banten 15417',
+    'address' => 'Jl. Anggrek No. 24, Pamulang Timur, Pamulang, Kota Tangerang Selatan, Banten 15417',
     'phone'   => '(021) 7428650',
     'email'   => 'dinamikonit@gmail.com', // TODO: ganti dengan email resmi
     'hours'   => 'Senin – Jumat, 08.00 – 17.00 WIB', // TODO: sesuaikan

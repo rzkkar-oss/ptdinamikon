@@ -1,0 +1,33 @@
+# Salin file ini menjadi app.yaml sebelum deploy, lalu ganti owner sesuai username Wasmer.
+# Jangan masukkan APP_KEY, password, atau kredensial admin ke file ini.
+kind: wasmer.io/App.v0
+owner: rzkkar-oss
+name: ptdinamikon
+package: .
+
+capabilities:
+  database:
+    engine: mysql
+
+# Region MySQL Wasmer yang tercantum di dokumentasi saat ini.
+# Aplikasi akan ditempatkan dekat database tersebut.
+locality:
+  regions:
+    - fr-roub1
+
+# Volume ini menjadi root disk public Laravel; URL gambar tetap /storage/...
+volumes:
+  - name: uploads
+    mount: /app/public/storage
+
+env:
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_TIMEZONE: Asia/Jakarta
+  DB_CONNECTION: mysql
+  SESSION_DRIVER: database
+  CACHE_STORE: database
+  QUEUE_CONNECTION: database
+  FILESYSTEM_DISK: public
+  UPLOAD_DISK: public
+  PUBLIC_STORAGE_ROOT: /app/public/storage
