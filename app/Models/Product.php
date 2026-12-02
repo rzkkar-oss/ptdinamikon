@@ -74,12 +74,11 @@ class Product extends Model
             return Storage::disk(config('filesystems.upload_disk', 'public'))->url($this->image_path);
         }
 
-        foreach (['webp', 'jpg', 'jpeg', 'png'] as $ext) {
-            foreach ([$this->slug, ucfirst($this->slug)] as $slug) {
-                $path = "images/products/{$slug}.{$ext}";
-                if (file_exists(public_path($path))) {
-                    return asset($path);
-                }
+            foreach (glob(public_path('images/products/*')) ?: [] as $file) {
+            $info = pathinfo($file);
+            if (strtolower($info['filename']) === strtolower($this->slug)
+                && in_array(strtolower($info['extension'] ?? ''), ['webp', 'jpg', 'jpeg', 'png'], true)) {
+                return asset('images/products/'.$info['basename']);
             }
         }
 
