@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPhotos;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
 class GalleryItem extends Model
 {
-    protected $fillable = ['title', 'caption', 'image_path'];
+    use HasPhotos;
+
+    protected $fillable = ['title', 'caption', 'client_name', 'image_path'];
 
     public function getImageUrlAttribute(): ?string
     {

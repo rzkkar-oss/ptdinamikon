@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPhotos;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Article extends Model
 {
+    use HasPhotos;
+
     protected $fillable = ['title', 'slug', 'excerpt', 'body', 'image_path', 'published_at'];
 
     protected function casts(): array
